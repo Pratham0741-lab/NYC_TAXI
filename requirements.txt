@@ -1,20 +1,12 @@
-duckdb
-pandas
-numpy
-pyarrow
-requests
-holidays
-matplotlib
-seaborn
-geopandas
-scikit-learn
-xgboost
-lightgbm
-catboost
-imbalanced-learn
-prophet
-shap
-joblib
-jupyter
-ipykernel
-nbconvert
+# Packages for the web app (app.py), used by Streamlit Community Cloud.
+# Versions are pinned to the ones the saved models were trained with, so they load correctly.
+# To run the notebooks, install requirements-notebooks.txt instead.
+streamlit==1.66.1
+pandas==3.1.0
+numpy==2.4.6
+pyarrow==26.0.0
+scikit-learn==1.9.1
+xgboost==3.2.0
+catboost==1.2.10
+lightgbm==4.7.0
+joblib==1.6.0

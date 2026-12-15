@@ -1,4 +1,25 @@
+# Data: raw and large files stay local (notebook 01 downloads and rebuilds them).
+# Only the small files that app.py loads are tracked.
 data/*
+!data/app/
 !data/charts/
+!data/models/
+!data/clean/
+data/clean/*
+!data/clean/zones.parquet
+!data/clean/holidays.parquet
+!data/results/
+data/results/*
+!data/results/fare_cv.csv
+!data/results/time_cv.csv
+!data/results/tips_cv.csv
+!data/results/demand_test_2024.csv
+!data/results/fare_test_2024.csv
+!data/results/time_test_2024.csv
+!data/results/tips_test_2024.csv
+
 .ipynb_checkpoints/
 __pycache__/
+.streamlit/secrets.toml
+
+.claude/

@@ -12,6 +12,7 @@ This project looks at every yellow taxi trip in New York City in 2023 and 2024
 
 All the work is in four Jupyter notebooks. They are written for readers with no
 technical background: every chart and every result is explained in plain English.
+A small web app (`app.py`, built with Streamlit) lets you try the saved models and browse the results.
 
 ## The notebooks
 
@@ -172,16 +173,24 @@ Grouping the zones by their weekly pickup pattern gives three clear groups:
 - **Holidays:** the Python `holidays` package (US holidays).
 
 Notebook 01 downloads everything into the `data` folder. Together with the cleaned and prepared
-files saved by the notebooks, the `data` folder grows to about 2.5 GB. The chart images shown in this
-README are kept in `data/charts`.
+files saved by the notebooks, the `data` folder grows to about 2.5 GB. These big files are not stored
+in this repository. Only the small files the web app needs are included (about 29 MB in total):
+
+| Folder | What the app uses it for |
+|---|---|
+| `data/models` | The saved fare, trip time and tip models (from notebook 04) |
+| `data/app` | Typical area busyness and typical weather for the trip predictor (from notebook 04) |
+| `data/clean` | Only `zones.parquet` and `holidays.parquet` (from notebook 01) |
+| `data/results` | The result tables shown on the Results page (from notebooks 02 and 03) |
+| `data/charts` | The chart images shown in this README and on the Charts page |
 
 ## How to run it
 
-1. Install Python 3.10 or newer.
+1. Install Python 3.11 or newer.
 2. Open a terminal in this folder and install the packages:
 
    ```
-   pip install -r requirements.txt
+   pip install -r requirements-notebooks.txt
    ```
 
 3. Start Jupyter:
@@ -197,3 +206,23 @@ A computer with 16 GB of memory or more is recommended. Notebook 01 needs an int
 connection the first time it runs. On a fast multi-core computer, notebooks 01 and 03 take
 roughly 10-20 minutes each, and notebooks 02 and 04 roughly 30-60 minutes each, because they
 train many models.
+
+## The web app
+
+The app has three pages: **Predict a trip** (pick two zones, an hour, a distance and a date to get the
+predicted fare, trip time and chance of a tip), **Results** (the result tables) and **Charts**. It uses
+the same prediction steps as the demo at the end of notebook 04.
+
+To run it on your computer:
+
+```
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+`requirements.txt` lists only the app's packages, pinned to the versions the models were saved with
+(a saved model may not load with other versions).
+
+To put it online with [Streamlit Community Cloud](https://streamlit.io/cloud): sign in with GitHub,
+click **Create app**, choose this repository, branch `main` and main file `app.py`, and under
+**Advanced settings** pick **Python 3.11**. Then click **Deploy**.
