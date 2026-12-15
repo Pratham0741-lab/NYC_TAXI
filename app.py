@@ -24,7 +24,7 @@ CAT_COLS = ["pu_borough", "do_borough"]
 FEATURES = NUM_COLS + CAT_COLS
 TIP_FEATURES = NUM_COLS + ["fare", "tolls", "duration_min"] + CAT_COLS
 
-st.set_page_config(page_title="NYC Taxi: fares, trip times and tips", page_icon="🚕", layout="wide")
+st.set_page_config(page_title="NYC Taxi: fares, trip times and tips", layout="wide")
 
 
 @st.cache_resource
@@ -80,7 +80,7 @@ def winner_table(df, score_col, lower_is_better=True, label=None):
     return t.rename(columns={score_col: label}) if label else t
 
 
-st.title("🚕 NYC Yellow Taxi: fares, trip times and tips")
+st.title("NYC Yellow Taxi: fares, trip times and tips")
 st.write("Machine-learning models trained on 2023 New York yellow taxi trips and tested on 2024 trips. "
          "All models and numbers come from the project's four Jupyter notebooks.")
 

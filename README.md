@@ -1,5 +1,9 @@
 # NYC Taxi Trips: What Drives Fares, Travel Time, Tips and Demand
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://nyc-taxi-ml.streamlit.app)
+
+**Live app:** [nyc-taxi-ml.streamlit.app](https://nyc-taxi-ml.streamlit.app)
+
 This project looks at every yellow taxi trip in New York City in 2023 and 2024
 (tens of millions of trips) and tries to answer a few everyday questions:
 
@@ -12,7 +16,8 @@ This project looks at every yellow taxi trip in New York City in 2023 and 2024
 
 All the work is in four Jupyter notebooks. They are written for readers with no
 technical background: every chart and every result is explained in plain English.
-A small web app (`app.py`, built with Streamlit) lets you try the saved models and browse the results.
+A small web app (`app.py`, built with Streamlit) lets you try the saved models and browse the results:
+[open the live app](https://nyc-taxi-ml.streamlit.app).
 
 ## The notebooks
 
@@ -208,6 +213,8 @@ roughly 10-20 minutes each, and notebooks 02 and 04 roughly 30-60 minutes each, 
 train many models.
 
 ## The web app
+
+The app is live at **[nyc-taxi-ml.streamlit.app](https://nyc-taxi-ml.streamlit.app)**.
 
 The app has three pages: **Predict a trip** (pick two zones, an hour, a distance and a date to get the
 predicted fare, trip time and chance of a tip), **Results** (the result tables) and **Charts**. It uses
